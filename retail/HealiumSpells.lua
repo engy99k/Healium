@@ -84,7 +84,7 @@ local function InitForeverClassSpells(class)
 		AddSpell(331)   -- Healing Wave
 		AddSpell(8004)  -- Lesser Healing Wave
 		AddSpell(1064)  -- Chain Heal
-		AddSpell(61295) -- Riptide
+		AddSpell(408521) -- Riptide
 		AddSpell(526)   -- Cure Poison
 		AddSpell(2870)  -- Cure Disease
 		AddSpell(2008)  -- Ancestral Spirit

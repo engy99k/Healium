@@ -829,6 +829,9 @@ end
 
 function HealiumUnitFrames_Button_OnShow(frame)
 	table.insert(Healium_ShownFrames, frame)
+	if frame.TargetUnit then
+		Healium_UpdateUnitHealth(frame.TargetUnit, frame)
+	end
 end	
 
 function HealiumUnitFrames_Button_OnHide(frame)
