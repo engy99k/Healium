@@ -59,7 +59,7 @@ local function InitForeverClassSpells(class)
 		AddSpell(596)   -- Prayer of Healing
 		AddSpell(2060)  -- Greater Heal
 		AddSpell(32546) -- Binding Heal
-		AddSpell(33076) -- Prayer of Mending
+		AddSpell(401859) -- Prayer of Mending
 		AddSpell(47540) -- Penance
 		AddSpell(528)   -- Cure Disease
 		AddSpell(552)   -- Abolish Disease

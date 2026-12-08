@@ -1,3 +1,6 @@
+3.7.11
+* Forever: Fixed the buff icon for all three ranks of Prayer of Mending when assigned to a Healium button with Show Buffs enabled.
+
 3.7.10
 * Retail: Updated the TOC for WoW 12.1.7.
 * Forever: Fixed Riptide missing from the button configuration menu.
