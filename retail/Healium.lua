@@ -90,6 +90,7 @@ local HealiumDefaults = {
   ShowRaidIcons = true,							-- Whether or not to show raid icons
   UppercaseNames = true,						-- Whether or not to show names in UPPERCASE
   ShowMinimapButton = true,						-- Whether or not to show the minimap button
+  MinimapIcon = { hide = false },				-- LibDBIcon minimap button state
 }
 
 function Healium_DeepCopy(object)
@@ -676,11 +677,7 @@ function Healium_UpdateShowRaidIcons()
 end
 
 function Healium_UpdateShowMinimapButton()
-	if Healium.ShowMinimapButton then
-		Healium_MMButton:Show()
-	else
-		Healium_MMButton:Hide()
-	end
+	Healium_UpdateMinimapButtonVisibility()
 end
 
 function Healium_UpdateShowTargetFrame()
@@ -1248,6 +1245,12 @@ end
 -- Sets persisted variables to their default, if they do not exist.
 local function InitVariables()
 	ApplyDefaults(Healium, HealiumDefaults)
+
+	if type(Healium.MinimapIcon) ~= "table" then
+		Healium.MinimapIcon = { hide = not Healium.ShowMinimapButton }
+	else
+		Healium.MinimapIcon.hide = not Healium.ShowMinimapButton
+	end
 	
 	if HealiumGlobal.Friends == nil then
 		HealiumGlobal.Friends = { }
@@ -1596,6 +1599,9 @@ function Healium_OnEvent(frame, event, ...)
 		if Healium.EnableCooldowns then
 			Healium_UpdateButtonCooldowns()
 		end
+
+		Healium_CreateMiniMapButton()
+		Healium_UpdateShowMinimapButton()
 
 		return
 	end
