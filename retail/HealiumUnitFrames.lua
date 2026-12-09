@@ -33,6 +33,7 @@ ClickCastFrames = ClickCastFrames or {} -- used by Clique and any other click ca
 -- (which includes more than combat). Aura Containers keep selection,
 -- visibility, icons, stacks, and cooldowns inside Blizzard code.
 local BuffAuraGroupKey = "HealiumPlayerBuffs"
+local DebuffAuraGroupKey = "HealiumPlayerDebuffs"
 local HealthDebuffSlotKey = "HealiumHealthDebuff"
 local SpecialPlayerBuffSpellIDs = {
 	155777, -- Rejuvenation (Germination)
@@ -215,6 +216,12 @@ local function CreateBuffAuraContainer(frame, unit)
 	container:SetFlowLayoutAxis(AnchorUtil.FlowLayoutAxis.Horizontal)
 	container:SetFlowLayoutAnchorPoint("RIGHT")
 	container:SetFlowLayoutGrowthDirection(AnchorUtil.FlowDirection.Left, AnchorUtil.FlowDirection.Down)
+	container:AddAuraGroup(DebuffAuraGroupKey, "HARMFUL", {
+		maxFrameCount = MaxBuffs,
+		candidateFilters = { canApplyAura = false, isFromPlayerOrPlayerPet = true },
+		initializeFrame = InitializeBuffAuraButton,
+		layout = GetBuffAuraLayout(),
+	})
 	container:AddAuraGroup(BuffAuraGroupKey, "HELPFUL|PLAYER", {
 		maxFrameCount = MaxBuffs,
 		candidateFilters = { includeSpellIDs = BuildPlayerBuffSpellFilter() },
