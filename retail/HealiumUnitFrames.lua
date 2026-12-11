@@ -703,6 +703,8 @@ function HealiumUnitFrames_OnMouseUp(frame, button)
 end
 
 function HealiumUnitFrames_ShowHideFrame(frame, show)
+	-- If the frame is still shown, it was hidden because a parent (e.g. UIParent) was hidden, not by the user, so don't save it as hidden
+	if not show and frame:IsShown() then return end
 	if frame == PartyFrame then
 		Healium.ShowPartyFrame = show
 		Healium_ShowPartyCheck:SetChecked(Healium.ShowPartyFrame)
