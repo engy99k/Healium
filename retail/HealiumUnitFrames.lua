@@ -216,7 +216,7 @@ local function CreateBuffAuraContainer(frame, unit)
 	container:SetFlowLayoutAxis(AnchorUtil.FlowLayoutAxis.Horizontal)
 	container:SetFlowLayoutAnchorPoint("RIGHT")
 	container:SetFlowLayoutGrowthDirection(AnchorUtil.FlowDirection.Left, AnchorUtil.FlowDirection.Down)
-	container:AddAuraGroup(DebuffAuraGroupKey, "HARMFUL", {
+	container:AddAuraGroup(DebuffAuraGroupKey, "HARMFUL|PLAYER", {
 		maxFrameCount = MaxBuffs,
 		candidateFilters = { canApplyAura = false, isFromPlayerOrPlayerPet = true },
 		initializeFrame = InitializeBuffAuraButton,
